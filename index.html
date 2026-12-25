@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JI নিউজ ২৪ (Jinews24.com) | সত্যের সাথে, সময়ের আগে</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #14171a;
+      --muted: #536471;
+      --border: #e1e8ed;
+      --accent: #d90429;
+      --accent-dark: #9b001c;
+      --nav: #111827;
+      --shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .brand-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .menu-toggle { display: none; }
+
+    /* Nav */
+    nav {
+      background: var(--nav);
+      color: #fff;
+    }
+    .nav-list {
+      list-style: none;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 6px 0;
+    }
+    .nav-list button {
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-list button.active,
+    .nav-list button:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Ticker */
+    .ticker {
+      background: #fff5f6;
+      border-bottom: 1px solid #ffd6dc;
+      padding: 9px 0;
+      font-size: 14px;
+    }
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .ticker-label {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .ticker-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 22px;
+      margin: 22px 0 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lead-card {
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+    .lead-img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #1f2937, #d90429);
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      color: #fff;
+    }
+    .lead-body { padding: 18px; }
+    .tag {
+      display: inline-block;
+      background: #ffe4e8;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .lead-title {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .news-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 130px;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.85);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .news-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .news-title { font-size: 15.5px; font-weight: 700; line-height: 1.4; }
+
+    /* Sidebar */
+    .sidebar { padding: 16px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .side-list { list-style: none; }
+    .side-item {
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .side-item:last-child { border-bottom: none; }
+    .side-num {
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 22px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--nav);
+      color: #cbd5e1;
+      padding: 28px 0;
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 22px;
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .menu-toggle { display: inline-block; }
+      nav { display: none; }
+      nav.open { display: block; }
+      .lead-img { height: 210px; }
+      .lead-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span id="bn-date">শুক্রবার, ২৫ ডিসেম্বর ২০২৬</span>
+      <span>Jinews24.com • সত্যের সাথে, সময়ের আগে</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand" onclick="filterCategory('সব'); return false;">
+        <span class="brand-badge">JI</span>
+        <div>
+          <div class="brand-title">JI নিউজ ২৪</div>
+          <div class="brand-tag">সত্যের সাথে, সময়ের আগে</div>
+        </div>
+      </a>
+      <div class="actions">
+        <button class="btn" onclick="openSearch()">খুঁজুন</button>
+        <button class="btn menu-toggle" onclick="toggleNav()">মেনু</button>
+      </div>
+    </div>
+    <nav id="main-nav">
+      <div class="container">
+        <ul class="nav-list" id="category-nav"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="ticker">
+    <div class="container ticker-inner">
+      <span class="ticker-label">ব্রেকিং</span>
+      <span class="ticker-text" id="ticker-text">JI নিউজ ২৪-এর ডেমো পোর্টাল প্রস্তুত — আপলোডের পর নিজের আসল সংবাদ দিয়ে আপডেট করুন।</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="main-grid">
+      <section>
+        <article class="card lead-card" id="lead-news"></article>
+        <div class="news-grid" id="secondary-news"></div>
+      </section>
+
+      <aside class="card sidebar">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-latest" onclick="switchTab('latest')">সর্বশেষ</button>
+          <button class="tab-btn" id="tab-popular" onclick="switchTab('popular')">জনপ্রিয়</button>
+        </div>
+        <ul class="side-list" id="sidebar-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>JI নিউজ ২৪ (Jinews24.com)</strong><br />
+        যোগাযোগ: info@jinews24.com
+      </div>
+      <div>
+        © ২০২৬ JI নিউজ ২৪ • সর্বস্বত্ব সংরক্ষিত
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Modal -->
+  <div class="modal-backdrop" id="article-modal" onclick="closeOnBackdrop(event, 'article-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('article-modal')">✕ বন্ধ করুন</button>
+      <span class="tag" id="modal-cat"></span>
+      <h2 id="modal-title" style="margin: 8px 0; font-size: 23px;"></h2>
+      <div class="meta" id="modal-meta" style="margin-bottom: 14px;"></div>
+      <p id="modal-body" style="margin-bottom: 16px; white-space: pre-line;"></p>
+      <button class="btn btn-primary" onclick="shareArticle()">লিংক কপি / শেয়ার</button>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal" onclick="closeOnBackdrop(event, 'search-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('search-modal')">✕ বন্ধ করুন</button>
+      <h3>সংবাদ খুঁজুন</h3>
+      <input type="text" class="search-input" id="search-input" placeholder="শিরোনাম বা বিভাগ লিখুন..." oninput="runSearch()" />
+      <ul class="side-list" id="search-results"></ul>
+    </div>
+  </div>
+
+  <script>
+    const categories = ["সব", "জাতীয়", "আন্তর্জাতিক", "রাজনীতি", "অর্থনীতি", "খেলাধুলা", "বিনোদন", "তথ্যপ্রযুক্তি"];
+
+    // ডেমো সংবাদ: লাইভ করার পর নিজের আসল খবর দিয়ে এগুলো বদলে নেবেন
+    const articles = [
+      {
+        id: 1,
+        category: "জাতীয়",
+        title: "ডিজিটাল সংবাদমাধ্যমে দ্রুত ও যাচাইকৃত তথ্য পৌঁছানোর নতুন উদ্যোগ",
+        time: "১০ মিনিট আগে",
+        views: 980,
+        body: "এটি JI নিউজ ২৪ (Jinews24.com) এর নমুনা সংবাদ। ওয়েবসাইটটি লাইভ হওয়ার পর আপনি এখানে আপনার নিজস্ব প্রতিবেদন, সূত্র ও ছবি যুক্ত করতে পারবেন।"
+      },
+      {
+        id: 2,
+        category: "অর্থনীতি",
+        title: "ক্ষুদ্র ও মাঝারি উদ্যোক্তাদের জন্য অনলাইন পেমেন্ট সহজতর হচ্ছে",
+        time: "৩৫ মিনিট আগে",
+        views: 740,
+        body: "নমুনা প্রতিবেদন: স্থানীয় ব্যবসা ও ডিজিটাল সেবা খাতে লেনদেনের গতি বাড়াতে নতুন কারিগরি প্রস্তুতি চলছে।"
+      },
+      {
+        id: 3,
+        category: "তথ্যপ্রযুক্তি",
+        title: "মোবাইল ব্রাউজারে দ্রুত লোড হয় এমন ওয়েবসাইটের গুরুত্ব বাড়ছে",
+        time: "১ ঘণ্টা আগে",
+        views: 620,
+        body: "নমুনা প্রতিবেদন: পাঠকের সময় বাঁচাতে হালকা ডিজাইন ও পরিষ্কার লেআউট এখন সংবাদ পোর্টালের বড় শক্তি।"
+      },
+      {
+        id: 4,
+        category: "খেলাধুলা",
+        title: "আসন্ন সিরিজকে সামনে রেখে অনুশীলনে ব্যস্ত জাতীয় দল",
+        time: "২ ঘণ্টা আগে",
+        views: 890,
+        body: "নমুনা প্রতিবেদন: ফিটনেস ও কৌশলগত প্রস্তুতি নিয়ে কাজ করছে দল।"
+      },
+      {
+        id: 5,
+        category: "আন্তর্জাতিক",
+        title: "বৈশ্বিক বাণিজ্য ও সরবরাহ ব্যবস্থায় নতুন সমন্বয়ের আলোচনা",
+        time: "৩ ঘণ্টা আগে",
+        views: 510,
+        body: "নমুনা প্রতিবেদন: আন্তর্জাতিক বাজারে স্থিতিশীলতা ফেরাতে বিভিন্ন দেশের প্রতিনিধিরা বৈঠক করছেন।"
+      },
+      {
+        id: 6,
+        category: "বিনোদন",
+        title: "স্বাধীন চলচ্চিত্র ও ওটিটি নির্মাণে নতুন প্রজন্মের আগ্রহ",
+        time: "৪ ঘণ্টা আগে",
+        views: 430,
+        body: "নমুনা প্রতিবেদন: গল্প বলার নতুন ধরন দর্শকদের মাঝে সাড়া ফেলছে।"
+      }
+    ];
+
+    let activeCategory = "সব";
+    let activeTab = "latest";
+    let currentArticle = null;
+
+    function renderCategories() {
+      const nav = document.getElementById("category-nav");
+      nav.innerHTML = categories.map(cat => `
+        <li>
+          <button class="${cat === activeCategory ? "active" : ""}" onclick="filterCategory('${cat}')">${cat}</button>
+        </li>
+      `).join("");
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMainNews();
+      if (window.innerWidth <= 640) {
+        document.getElementById("main-nav").classList.remove("open");
+      }
+    }
+
+    function renderMainNews() {
+      const filtered = activeCategory === "সব"
+        ? articles
+        : articles.filter(a => a.category === activeCategory);
+
+      const list = filtered.length ? filtered : articles;
+      const lead = list[0];
+      const rest = list.slice(1, 4);
+
+      document.getElementById("lead-news").innerHTML = `
+        <div class="lead-img">
+          <span>${lead.category} • প্রধান সংবাদ</span>
+        </div>
+        <div class="lead-body">
+          <span class="tag">${lead.category}</span>
+          <h1 class="lead-title">${lead.title}</h1>
+          <div class="meta">${lead.time} • ${lead.views} বার পঠিত</div>
+        </div>
+      `;
+      document.getElementById("lead-news").onclick = () => openArticle(lead.id);
+
+      document.getElementById("secondary-news").innerHTML = rest.map(item => `
+        <article class="card news-card" onclick="openArticle(${item.id})">
+          <div class="thumb">${item.category}</div>
+          <div class="news-body">
+            <div>
+              <span class="tag">${item.category}</span>
+              <h3 class="news-title">${item.title}</h3>
+            </div>
+            <div class="meta">${item.time}</div>
+          </div>
+        </article>
+      `).join("");
+
+      const tickerItems = list.map(a => a.title).join("  ✦  ");
+      document.getElementById("ticker-text").textContent = tickerItems;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById("tab-latest").classList.toggle("active", tab === "latest");
+      document.getElementById("tab-popular").classList.toggle("active", tab === "popular");
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const sorted = [...articles].sort((a, b) =>
+        activeTab === "popular" ? b.views - a.views : a.id - b.id
+      );
+      document.getElementById("sidebar-list").innerHTML = sorted.slice(0, 5).map((item, idx) => `
+        <li class="side-item" onclick="openArticle(${item.id})">
+          <span class="side-num">${idx + 1}</span>
+          <div>
+            <div style="font-weight:700; font-size:14.5px;">${item.title}</div>
+            <div class="meta">${item.category} • ${item.time}</div>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function openArticle(id) {
+      const item = articles.find(a => a.id === id);
+      if (!item) return;
+      currentArticle = item;
+      document.getElementById("modal-cat").textContent = item.category;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-meta").textContent = `${item.time} • Jinews24.com`;
+      document.getElementById("modal-body").textContent = item.body;
+      document.getElementById("article-modal").classList.add("open");
+    }
+
+    function openSearch() {
+      document.getElementById("search-modal").classList.add("open");
+      const input = document.getElementById("search-input");
+      input.value = "";
+      input.focus();
+      runSearch();
+    }
+
+    function runSearch() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const matches = articles.filter(a =>
+        !q || a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
+      );
+      document.getElementById("search-results").innerHTML = matches.length
+        ? matches.map(item => `
+            <li class="side-item" onclick="closeModal('search-modal'); openArticle(${item.id})">
+              <span class="side-num">•</span>
+              <div>
+                <div style="font-weight:700;">${item.title}</div>
+                <div class="meta">${item.category}</div>
+              </div>
+            </li>
+          `).join("")
+        : `<li class="side-item">কোনো সংবাদ পাওয়া যায়নি।</li>`;
+    }
+
+    function shareArticle() {
+      if (!currentArticle) return;
+      const text = `${currentArticle.title} - JI নিউজ ২৪ (Jinews24.com)`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      alert("সংবাদের শিরোনাম ও তথ্য কপি করা হয়েছে।");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function toggleNav() {
+      document.getElementById("main-nav").classList.toggle("open");
+    }
+
+    renderCategories();
+    renderMainNews();
+    renderSidebar();
+  </script>
+</body>
+</html>
